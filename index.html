@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Lucky Number - Tìm số may mắn</title>
+</head>
+<body>
+     <div class="container">
+        <div class="box">
+            <h1>🎯 LUCKY NUMBER</h1>
+            <p class="subtitle">Game đoán số may mắn từ 1 đến 100</p>
+            
+            <div id="nameForm">
+                <input type="text" placeholder="Nhập tên của bạn" id="name">
+                <br>
+                <button onclick="start()">🚀 Bắt đầu chơi</button>
+            </div>
+            
+            <div id="game" style="display: none;">
+                <div class="player-info">
+                    <p>👤 Người chơi: <b id="playerName"></b></p>
+                </div>
+                
+                <p style="margin: 20px 0; font-size: 1.1rem; color: #666;">
+                    Hãy đoán số may mắn từ 1 đến 100
+                </p>
+                
+                <input type="number" id="guess" placeholder="Nhập số từ 1-100" min="1" max="100">
+                <br>
+                <button onclick="check()">🎲 Kiểm tra</button>
+                <button onclick="reset()" class="reset-btn">🔄 Chơi lại</button>
+                
+                <div id="result"></div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="count">0</div>
+                        <div class="stat-label">Lần đoán</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="time">0</div>
+                        <div class="stat-label">Giây</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <h2>🏆 Bảng Xếp Hạng</h2>
+            <button onclick="clearLeaderboard()" class="clear-btn">🗑️ Xóa bảng xếp hạng</button>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Tên</th>
+                        <th>Lần đoán</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+                <tbody id="rank">
+                </tbody>
+            </table>
+            
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>🎮 Chưa có ai chơi. Hãy là người đầu tiên!</p>
+            </div>
+        </div>
+    </div>
+    <script src="./main.js"></script>
+</body>
+</html>
